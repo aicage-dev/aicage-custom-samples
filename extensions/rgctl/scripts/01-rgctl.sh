@@ -1,17 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Get Git tag of latest release
-RGCTL_TAG="$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/rgctl/rgctl/releases/latest)"
-RGCTL_TAG="${RGCTL_TAG##*/}"
-
-curl -fsSL "https://raw.githubusercontent.com/rgctl/rgctl/${RGCTL_TAG}/scripts/install.sh" |
-  RGCTL_INSTALL_DIR=/usr/local/bin sh
-
+# fallback to musl binary
 install_musl_rgctl() {
   local arch
+  local tag
   local version
 
+  # Get architecture
   case "$(uname -m)" in
     x86_64 | amd64)
       arch="x86_64"
@@ -25,11 +21,20 @@ install_musl_rgctl() {
       ;;
   esac
 
-  version="${RGCTL_TAG#v}"
+  # Get Git tag of latest release
+  tag="$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/rgctl/rgctl/releases/latest)"
+  tag="${tag##*/}"
+  version="${tag#v}"
+
+  # Install musl binary
   curl -fsSL \
-    "https://github.com/rgctl/rgctl/releases/download/${RGCTL_TAG}/rgctl-${version}-${arch}-unknown-linux-musl.tar.gz" |
+    "https://github.com/rgctl/rgctl/releases/download/${tag}/rgctl-${version}-${arch}-unknown-linux-musl.tar.gz" |
     tar -xzf - -C /usr/local/bin rgctl
 }
+
+# install using official installer
+curl -fsSL https://rgctl.io/install.sh |
+  RGCTL_INSTALL_DIR=/usr/local/bin sh
 
 echo "rgctl version output:"
 if ! rgctl --version; then
