@@ -45,6 +45,7 @@ Current extension samples in this repository:
 - `act`: Run GitHub Actions locally
 - `bats`: Bash Automated Testing System
 - `crane`: Install crane
+- `codeql`: Analyze code with the CodeQL CLI
 - `cosign`: Install sigstore/cosign
 - `dotnet`: Install the .NET SDK
 - `gcloud`: Install the Google Cloud CLI
@@ -73,6 +74,7 @@ Examples/Templates:
 - [act](extensions/act)
 - [bats](extensions/bats)
 - [crane](extensions/crane)
+- [codeql](extensions/codeql)
 - [cosign](extensions/cosign)
 - [dotnet](extensions/dotnet)
 - [gcloud](extensions/gcloud)
