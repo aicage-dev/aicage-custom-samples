@@ -18,9 +18,9 @@ jobs:
       DISTRO_IMAGES_ARM64_JSON: >-
         {"alpine":"ghcr.io/aicage/aicage:codex-alpine","debian":"ghcr.io/aicage/aicage:codex-debian","fedora":"ghcr.io/aicage/aicage:codex-fedora"}
       EXCLUDED_AMD64_JSON: >-
-        [["nvidia-cuda","alpine"],["nvidia-cuda","fedora"]]
+        [["nvidia-cuda","alpine"],["nvidia-cuda","fedora"],["playwright","alpine"]]
       EXCLUDED_ARM64_JSON: >-
-        [["nvidia-cuda","alpine"],["nvidia-cuda","debian"],["nvidia-cuda","fedora"]]
+        [["nvidia-cuda","alpine"],["nvidia-cuda","debian"],["nvidia-cuda","fedora"],["playwright","alpine"]]
     outputs:
       matrix_amd64: ${{ steps.generate.outputs.matrix_amd64 }}
       matrix_arm64: ${{ steps.generate.outputs.matrix_arm64 }}
