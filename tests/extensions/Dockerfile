@@ -27,13 +27,14 @@ RUN set -eu; \
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN --mount=type=bind,source=extensions/,target=/tmp/extensions,readonly \
-    mkdir -p /tmp/extension-run && \
-    cp -R /tmp/extensions/${EXTENSION}/scripts/. /tmp/extension-run/ && \
+    set -e; \
+    mkdir -p /tmp/extension-run; \
+    cp -R /tmp/extensions/${EXTENSION}/scripts/. /tmp/extension-run/; \
     for script in /tmp/extension-run/*.sh; do \
       sed -i 's/\r$//' "$script"; \
       chmod +x "$script"; \
       bash "$script"; \
-    done && \
+    done; \
     rm -rf /tmp/extension-run
 
 CMD ["/bin/bash", "-lc", "echo extension-ready"]
