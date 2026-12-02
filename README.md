@@ -56,6 +56,7 @@ Current extension samples in this repository:
 - `nvidia-cuda`: Install NVIDIA CUDA user-space tooling
 - `php`: Install PHP CLI tooling and Composer
 - `podman`: Run and manage OCI containers and images
+- `playwright`: Browser automation and rendering with Playwright and Chromium
 - `regctl`: Install regctl
 - `rgctl`: Query a code knowledge graph for structural code analysis
 - `skopeo`: Work with remote container images and registries
@@ -83,6 +84,7 @@ Examples/Templates:
 - [nvidia-cuda](extensions/nvidia-cuda)
 - [php](extensions/php)
 - [podman](extensions/podman)
+- [playwright](extensions/playwright)
 - [regctl](extensions/regctl)
 - [rgctl](extensions/rgctl)
 - [skopeo](extensions/skopeo)
